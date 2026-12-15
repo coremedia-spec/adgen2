@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdGen admin portal</title>
+<meta name="claude:search" content="An admin portal for an ad generation tool where an administrator manages users. It shows a users table with role, status and month-to-date usage cost, plus actions to grant model access with daily limits, reset usage and quotas, pause or delete users, and add new users. Clean light interface with a violet accent, similar to a SaaS admin console.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f2f7,#0f0f14);--card:light-dark(#fff,#18181f);--ink:light-dark(#17171c,#ececf1);--mute:light-dark(#6b6b78,#9a9aa8);--line:light-dark(#e7e6ee,#2a2a34);--soft:light-dark(#f6f5fa,#20202a);--acc:#6d3df0;--acc2:light-dark(#ece6fe,#2b2148);--ok:#2f9e5b;--okbg:light-dark(#e8f6ee,#15301f);--warn:#d9822b;--warnbg:light-dark(#fff4e8,#33230f);--red:#d64545}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px 32px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px}
+.logo b{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#7c4dff,#5b2be0);display:grid;place-items:center;color:#fff}
+.logo span{color:var(--acc)}
+.hmid{display:flex;align-items:center;gap:12px}
+.sq{width:48px;height:48px;padding:0;justify-content:center}
+.av{width:46px;height:46px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:700;border:0}
+@media(max-width:700px){header{grid-template-columns:1fr auto;padding:12px 16px}.hmid{justify-self:end}.hmid .lbl{display:none}}
+</style>
+<header>
+  <div class="logo"><b><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></b><div>Ad<span>Gen</span></div></div>
+  <div class="hmid">
+    <button class="btn sq" id="theme" aria-label="Toggle theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span class="lbl">Admin</span></button>
+    <button class="av" aria-label="Account">A</button>
+  </div>
+  <div></div>
+</header>
+
+<style>
+main{padding:34px 40px 60px;max-width:2400px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgb(0 0 0/.06);overflow:hidden}
+.chead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:20px 30px;border-bottom:1px solid var(--line)}
+.chead .tsrch{margin-right:auto;margin-left:24px}
+.chead h2{margin:0;font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+.chead h2 svg{color:var(--acc)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:16px 12px;white-space:nowrap}
+td{padding:18px 12px;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{padding-left:30px;width:60px}
+tr:hover td{background:var(--soft)}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--acc);cursor:pointer;margin:0;vertical-align:middle}
+.role{display:inline-block;padding:1px 14px;border-radius:999px;font-size:14px;border:1.5px solid var(--warn);color:var(--warn);background:var(--warnbg)}
+.role.user{border-color:var(--acc);color:var(--acc);background:var(--acc2)}
+.st{display:inline-flex;align-items:center;gap:8px}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.st.paused::before{background:var(--warn)}
+.cost{display:inline-block;padding:2px 11px;border-radius:7px;font-weight:600;border:1px solid var(--line);background:var(--soft);color:var(--mute)}
+.cost.on{color:var(--ok);background:var(--okbg);border-color:transparent}
+.acts{display:flex;gap:6px}
+.ib{width:36px;height:36px;border:0;background:none;border-radius:8px;display:grid;place-items:center;color:var(--mute)}
+.ib:hover{background:var(--soft);color:var(--ink)}
+.ib.del:hover{color:var(--red)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.tsrch{position:relative;text-transform:none;letter-spacing:0;font-weight:400}
+.tsrch svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mute)}
+.tsrch input{width:280px;height:42px;padding:0 10px 0 32px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:14px;color:var(--ink)}
+.tsrch input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2);background:var(--card)}
+.em{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:340px}
+th.ec{width:1%}
+.mchip{position:relative;flex:none;margin-right:40px;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--acc);border-radius:10px;background:var(--acc2);color:var(--acc);padding:0}
+.mchip svg{width:18px;height:18px}
+.mchip i{position:absolute;top:-9px;right:-11px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--acc);color:#fff;font:700 11px/19px Inter,sans-serif;font-style:normal;border:2px solid var(--card);box-sizing:content-box}
+.mchip.zero{border-color:var(--line);background:var(--soft);color:var(--mute)}
+.mchip.zero i{background:var(--mute)}
+.mchip:hover{filter:brightness(.97)}
+.pop{position:fixed;z-index:15;width:280px;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgb(0 0 0/.18);display:none}
+.pop.open{display:block}
+.pop .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pop .ph b{font-size:15px}
+.pop .ph small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.pop .pb{padding:6px 16px 14px;max-height:340px;overflow:auto}
+.pop h4{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px}
+.pop h4 svg{width:15px;height:15px}
+.pop .pr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pop .pr:last-child{border-bottom:0}
+.pop .pr span{color:var(--mute);font-size:13px;white-space:nowrap}
+.pop .pe{color:var(--mute);padding:14px 0 4px;font-size:14px}
+.pop .pf{padding:0 16px 16px}
+.pop .pf .btn{width:100%;justify-content:center;min-height:40px}
+.sample{font-size:13px;color:var(--mute);margin:12px 4px 0}
+@media(max-width:700px){main{padding:20px 16px}.chead{padding:16px}}
+</style>
+<main>
+  <div class="bar">
+    <button class="btn" id="back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to tool</button>
+    <button class="btn" id="grantBtn">Grant access</button>
+    <button class="btn" id="resetSel">Reset selected usage</button>
+    <button class="btn" id="resetAll"><svg class="i" viewBox="0 0 24 24"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 13l3-4"/></svg>Reset All Daily Quotas</button>
+  </div>
+
+  <section class="card">
+    <div class="chead">
+      <h2><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>Users</h2>
+      <div class="tsrch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="uSearch" type="search" placeholder="Search name or email" aria-label="Search users" autocomplete="off"></div>
+      <button class="btn pri" id="addBtn">+ Add user</button>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th><input type="checkbox" id="all" aria-label="Select all"></th><th>ID</th><th>Email</th><th>Role</th><th>Status</th><th>Approx usage cost (MTD)</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="sample">Sample data, held in the page only — changes reset on reload.</p>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(20 20 25/.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.ov.open{display:flex}
+.modal{background:var(--card);border-radius:20px;width:min(100%,668px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgb(0 0 0/.25)}
+.modal.sm{width:min(100%,612px)}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:24px 34px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font-size:21px;font-weight:600}
+.mb{padding:24px 34px;overflow:auto}
+.mf{display:flex;justify-content:flex-end;gap:14px;padding:20px 34px;border-top:1px solid var(--line)}
+.lab{display:block;font-weight:500;color:var(--mute);margin:0 0 14px}
+.lab.dk{color:var(--ink);font-weight:600}
+.list{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:26px}
+.list.models{max-height:250px;overflow-y:auto}
+.list.users{max-height:230px;overflow-y:auto}
+.list .none{padding:10px 0;color:var(--mute)}
+.srch{position:relative;margin-bottom:22px}
+.srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.srch .inp{padding-left:46px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lrow .lab{margin:0}
+.cnt{font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.seg button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:none;font-weight:500;color:var(--mute)}
+.seg button svg{width:16px;height:16px}
+.seg button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.seg b{font-size:12px;background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;line-height:18px}
+.seg b:empty{display:none}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow label{flex:1}
+.cr{display:flex;align-items:center;gap:6px;flex:none}
+.cr span{font-size:13px;color:var(--ok);font-weight:600;min-width:44px;text-align:right}
+.cr span:empty{min-width:0}
+.cr button{min-height:30px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:13px;font-weight:600;color:var(--acc)}
+.cr button:hover{background:var(--acc2);border-color:var(--acc)}
+.cr .clr{color:var(--mute);padding:0 7px}
+.list label{display:flex;align-items:center;gap:8px;padding:8px 0;font-weight:500;cursor:pointer}
+.inp{width:100%;min-height:52px;padding:0 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px}
+.inp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.note{color:var(--mute);margin:0 0 22px;line-height:1.6}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 10px}
+.sel{appearance:none;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:10px;opacity:0;transition:.2s;z-index:20;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:600px){.mh,.mb,.mf{padding-inline:18px}}
+</style>
+
+<div class="ov" id="grantOv">
+  <div class="modal" role="dialog" aria-labelledby="gt">
+    <div class="mh"><h3 id="gt">Grant model access</h3><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mb">
+      <div class="lrow"><span class="lab">Users</span><span class="cnt" id="gUcnt"></span></div>
+      <div class="list users" id="gUsers"></div>
+      <div class="lrow"><span class="lab">Models</span>
+        <div class="seg" role="tablist">
+          <button type="button" role="tab" data-cat="image" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Image <b id="cImage"></b></button>
+          <button type="button" role="tab" data-cat="video"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Video <b id="cVideo"></b></button>
+        </div>
+      </div>
+      <div class="list models" id="gModels"></div>
+      <label class="lab" for="gLimit">Daily limit for each selected model</label>
+      <input class="inp" id="gLimit" type="number" min="1" placeholder="e.g. 100">
+      <div class="err" id="gErr"></div>
+    </div>
+    <div class="mf"><button class="btn" data-close>Cancel</button><button class="btn pri" id="gSave">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="addOv">
+  <div class="modal sm" role="dialog" aria-labelledby="at">
+    <div class="mh"><h3 id="at">Create User</h3><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mb">
+      <p class="note">Users sign in via Google — no password needed. Pre-create a user here to assign them admin role or to set quotas before their first login.</p>
+      <label class="lab dk" for="aEmail">Email (@zarvonis.com)</label>
+      <input class="inp" id="aEmail" type="email" placeholder="name@zarvonis.com" autocomplete="off">
+      <div class="err" id="aErr"></div>
+      <label class="lab dk" for="aRole">Role</label>
+      <select class="inp sel" id="aRole"><option value="user">User</option><option value="admin">Admin</option></select>
+    </div>
+    <div class="mf"><button class="btn" data-close>Cancel</button><button class="btn pri" id="aSave">Create</button></div>
+  </div>
+</div>
+
+<div class="ov" id="confOv">
+  <div class="modal sm" role="dialog" aria-labelledby="ct">
+    <div class="mh"><h3 id="ct">Are you sure?</h3><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mb"><p class="note" id="cMsg" style="margin:0"></p></div>
+    <div class="mf"><button class="btn" data-close>Cancel</button><button class="btn pri" id="cOk">Confirm</button></div>
+  </div>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-label="Issued AI models"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const DOMAIN='zarvonis.com';
+const MODELS=[
+  {name:'GPT Image',cat:'image'},
+  {name:'Nano Banana Pro',cat:'image'},
+  {name:'Nano Banana 2',cat:'image'},
+  {name:'Nano Banana 3',cat:'image'},
+  {name:'Gemini 3.1 Flash Image',cat:'video'},
+  {name:'Seedream 5.5',cat:'video'},
+  {name:'Seedream 5.0 Pro',cat:'video'},
+  {name:'Seedream 5.0 Flash',cat:'video'}
+];
+const CREDIT_STEPS=[5,10,25];
+let g={cat:'image',users:new Set(),models:{}};
+let users=[
+  {id:1,email:'tech@zarvonis.com',role:'admin',status:'Active',cost:8.36,access:{'GPT Image':{limit:100,credits:20},'Nano Banana Pro':{limit:50,credits:10},'Seedream 5.5':{limit:20,credits:5}}},
+  {id:2,email:'consultant@zarvonis.com',role:'admin',status:'Active',cost:0,access:{}},
+  {id:3,email:'gourav@zarvonis.com',role:'admin',status:'Active',cost:0,access:{}},
+  {id:4,email:'amit@zarvonis.com',role:'admin',status:'Active',cost:2.10,access:{'Nano Banana 2':{limit:40,credits:0}}},
+  {id:5,email:'urvashi@zarvonis.com',role:'admin',status:'Active',cost:0,access:{}}
+];
+const sel=new Set();
+const $=s=>document.querySelector(s);
+const nameOf=e=>e.split('@')[0].replace(/[._-]+/g,' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={
+  usage:'<svg class="i" viewBox="0 0 24 24"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 13l3-4"/></svg>',
+  quota:'<svg class="i" viewBox="0 0 24 24"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 13l-3-4"/></svg>',
+  pause:'<svg class="i" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>',
+  play:'<svg class="i" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>',
+  del:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+let tt;
+const catIcon={image:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',video:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>'};
+function modelChip(u){const n=Object.keys(u.access).length;return `<svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg><i>${n}</i>`}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+
+function visible(){const q=($('#uSearch').value||'').trim().toLowerCase();return users.filter(u=>!q||u.email.toLowerCase().includes(q)||nameOf(u.email).includes(q))}
+function render(){
+  const vis=visible();
+  $('#rows').innerHTML=vis.length?vis.map(u=>`<tr>
+    <td><input type="checkbox" data-sel="${u.id}" ${sel.has(u.id)?'checked':''} aria-label="Select ${esc(u.email)}"></td>
+    <td>${u.id}</td>
+    <td><div class="em">${esc(u.email)}<button type="button" class="mchip ${Object.keys(u.access).length?'':'zero'}" data-models="${u.id}" aria-haspopup="dialog" title="${Object.keys(u.access).length} AI model(s) assigned — click to view" aria-label="${Object.keys(u.access).length} AI models assigned">${modelChip(u)}</button></div></td>
+    <td><span class="role ${u.role}">${u.role}</span></td>
+    <td><span class="st ${u.status==='Paused'?'paused':''}">${u.status}</span></td>
+    <td><span class="cost ${u.cost>0?'on':''}">$${u.cost.toFixed(2)}</span></td>
+    <td><div class="acts">
+      <button class="ib" data-act="grant" data-id="${u.id}" title="Grant model access">${ic.usage}</button>
+      <button class="ib" data-act="quota" data-id="${u.id}" title="Reset daily quota">${ic.quota}</button>
+      <button class="ib" data-act="pause" data-id="${u.id}" title="${u.status==='Paused'?'Resume':'Pause'} user">${u.status==='Paused'?ic.play:ic.pause}</button>
+      <button class="ib del" data-act="del" data-id="${u.id}" title="Delete user">${ic.del}</button>
+    </div></td></tr>`).join(''):`<tr><td colspan="7" class="empty">${users.length?'No users match “'+esc($('#uSearch').value.trim())+'”':'No users yet'}</td></tr>`;
+  const vs=vis.filter(u=>sel.has(u.id)).length;
+  $('#all').checked=vis.length>0&&vs===vis.length;
+  $('#all').indeterminate=vs>0&&vs<vis.length;
+}
+
+function open(id){$(id).classList.add('open')}
+function closePop(){$('#pop').classList.remove('open');popFor=null}
+function closeAll(){closePop();document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'))}
+let popFor=null;
+function showPop(btn,u){
+  const p=$('#pop');
+  const catOf=n=>(MODELS.find(m=>m.name===n)||{cat:'image'}).cat;
+  const names=Object.keys(u.access);
+  const sec=c=>{const l=names.filter(n=>catOf(n)===c);return l.length?`<h4>${catIcon[c]}${c==='image'?'Image':'Video'} models</h4>`+l.map(n=>`<div class="pr">${esc(n)}</div>`).join(''):''};
+  p.innerHTML=`<div class="ph"><div><b>Issued AI models</b><small>${esc(u.email)}</small></div><button class="ib" data-pclose aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="pb">${names.length?sec('image')+sec('video'):'<div class="pe">No AI models have been issued to this user yet.</div>'}</div>`;
+  p.classList.add('open');popFor=u.id;
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth,hh=p.offsetHeight;
+  let x=r.right+10,y=r.top-8;
+  if(x+w>innerWidth-12)x=Math.max(12,r.left+r.width/2-w/2),y=r.bottom+8;
+  if(y+hh>innerHeight-12)y=Math.max(12,innerHeight-12-hh);
+  p.style.left=x+'px';p.style.top=y+'px';
+}
+let confirmFn=null;
+function confirmBox(msg,fn){$('#cMsg').textContent=msg;confirmFn=fn;open('#confOv')}
+
+$('#rows').addEventListener('change',e=>{const id=+e.target.dataset.sel;if(!id)return;e.target.checked?sel.add(id):sel.delete(id);render()});
+$('#all').addEventListener('change',e=>{visible().forEach(u=>e.target.checked?sel.add(u.id):sel.delete(u.id));render()});
+$('#uSearch').addEventListener('input',()=>{closePop();render()});
+
+$('#rows').addEventListener('click',e=>{
+  const mc=e.target.closest('[data-models]');
+  if(mc){const u=users.find(x=>x.id===+mc.dataset.models);if(popFor===u.id)closePop();else showPop(mc,u);e.stopPropagation();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const u=users.find(x=>x.id===+b.dataset.id);
+  const a=b.dataset.act;
+  if(a==='grant')return openGrant([u.id]);
+  if(a==='quota'){toast(`Daily quota reset for ${u.email}`)}
+  if(a==='pause'){u.status=u.status==='Paused'?'Active':'Paused';render();toast(`${u.email} is now ${u.status.toLowerCase()}`)}
+  if(a==='del')confirmBox(`Delete ${u.email}? This removes the user and their model access.`,()=>{users=users.filter(x=>x!==u);sel.delete(u.id);render();toast('User deleted')});
+});
+
+$('#resetSel').onclick=()=>{
+  if(!sel.size)return toast('Select at least one user first');
+  users.forEach(u=>{if(sel.has(u.id))u.cost=0});
+  toast(`Usage reset for ${sel.size} user${sel.size>1?'s':''}`);sel.clear();render();
+};
+$('#resetAll').onclick=()=>confirmBox('Reset daily quotas for all users?',()=>toast('All daily quotas reset'));
+$('#back').onclick=()=>toast('Back to tool');
+$('#cOk').onclick=()=>{const f=confirmFn;closeAll();f&&f()};
+
+$('#grantBtn').onclick=()=>openGrant([...sel]);
+function openGrant(ids){
+  g={cat:'image',users:new Set(ids),models:{}};
+  MODELS.forEach(m=>g.models[m.name]={on:false,credits:0});
+  $('#gLimit').value='';$('#gErr').textContent='';
+  drawUsers();drawModels();open('#grantOv');
+}
+function drawUsers(){
+  $('#gUsers').innerHTML=users.map(u=>`<label><input type="checkbox" value="${u.id}" ${g.users.has(u.id)?'checked':''}>${esc(u.email)}</label>`).join('');
+  $('#gUcnt').textContent=g.users.size?`${g.users.size} selected`:'';
+}
+function drawModels(){
+  document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.cat===g.cat;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  ['image','video'].forEach(c=>{const n=MODELS.filter(m=>m.cat===c&&g.models[m.name].on).length;$('#c'+c[0].toUpperCase()+c.slice(1)).textContent=n||''});
+  const list=MODELS.filter(m=>m.cat===g.cat);
+  $('#gModels').innerHTML=list.length?list.map(m=>{const s=g.models[m.name];return `<div class="mrow">
+    <label><input type="checkbox" data-m="${esc(m.name)}" ${s.on?'checked':''}>${esc(m.name)}</label>
+    <div class="cr"><span>${s.credits?s.credits+' credits':''}</span>${CREDIT_STEPS.map(n=>`<button type="button" data-add="${n}" data-m="${esc(m.name)}" title="Add ${n} credits">+${n}</button>`).join('')}${s.credits?`<button type="button" class="clr" data-clr data-m="${esc(m.name)}" title="Clear credits" aria-label="Clear credits">×</button>`:''}</div>
+  </div>`}).join(''):'<div class="none">No models in this category yet</div>';
+}
+$('#gUsers').addEventListener('change',e=>{const id=+e.target.value;e.target.checked?g.users.add(id):g.users.delete(id);drawUsers()});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{g.cat=b.dataset.cat;drawModels()});
+$('#gModels').addEventListener('change',e=>{const m=e.target.dataset.m;if(m){g.models[m].on=e.target.checked;drawModels()}});
+$('#gModels').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-m]');if(!b)return;
+  const s=g.models[b.dataset.m];
+  if(b.hasAttribute('data-clr'))s.credits=0;else{s.credits+=+b.dataset.add;s.on=true}
+  drawModels();
+});
+$('#gSave').onclick=()=>{
+  const us=[...g.users];
+  const ms=MODELS.filter(m=>g.models[m.name].on);
+  const lim=parseInt($('#gLimit').value,10);
+  if(!us.length)return $('#gErr').textContent='Select at least one user.';
+  if(!ms.length)return $('#gErr').textContent='Select at least one model.';
+  if(!(lim>0))return $('#gErr').textContent='Enter a daily limit greater than 0.';
+  let cr=0;
+  users.forEach(u=>{if(!us.includes(u.id))return;ms.forEach(m=>{const s=g.models[m.name];const a=u.access[m.name]||{limit:0,credits:0};u.access[m.name]={limit:lim,credits:a.credits+s.credits};cr+=s.credits})});
+  closeAll();render();toast(`Granted ${ms.length} model${ms.length>1?'s':''} to ${us.length} user${us.length>1?'s':''} (${lim}/day${cr?`, +${cr} credits`:''})`);
+};
+
+$('#addBtn').onclick=()=>{$('#aEmail').value='';$('#aRole').value='user';$('#aErr').textContent='';open('#addOv');setTimeout(()=>$('#aEmail').focus(),50)};
+$('#aSave').onclick=()=>{
+  const em=$('#aEmail').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+$/.test(em))return $('#aErr').textContent='Enter a valid email address.';
+  if(!em.endsWith('@'+DOMAIN))return $('#aErr').textContent=`Email must end with @${DOMAIN}.`;
+  if(users.some(u=>u.email===em))return $('#aErr').textContent='A user with this email already exists.';
+  const id=users.reduce((m,u)=>Math.max(m,u.id),0)+1;
+  users.push({id,email:em,role:$('#aRole').value,status:'Active',cost:0,access:{}});
+  closeAll();render();toast(`Created ${em}`);
+};
+$('#aEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('#aSave').click()});
+
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#pop').addEventListener('click',e=>{
+  if(e.target.closest('[data-pclose]'))return closePop();
+  const g2=e.target.closest('[data-pgrant]');if(g2){closePop();openGrant([+g2.dataset.pgrant])}
+});
+document.addEventListener('click',e=>{if(popFor&&!e.target.closest('#pop'))closePop()});
+addEventListener('scroll',closePop,true);addEventListener('resize',closePop);
+
+$('#theme').onclick=()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+};
+
+render();
+}
+</script>
+</body>
+</html>
