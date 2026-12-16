@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdGen admin portal</title>
-<meta name="claude:search" content="An admin portal for an ad generation tool where an administrator manages users. It shows a users table with role, status and month-to-date usage cost, plus actions to grant model access with daily limits, reset usage and quotas, pause or delete users, and add new users. Clean light interface with a violet accent, similar to a SaaS admin console.">
+<meta name="claude:search" content="An admin portal for an ad generation tool where an administrator manages users. It shows a users table with role, status and month-to-date usage cost, plus actions to grant model access and AI credits, reset usage and quotas, pause or delete users, and add new users. Clean light interface with a violet accent, similar to a SaaS admin console.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -139,6 +139,24 @@ th.ec{width:1%}
 .list{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:26px}
 .list.models{max-height:250px;overflow-y:auto}
 .list.users{max-height:230px;overflow-y:auto}
+.usearch{position:relative;margin-bottom:26px}
+.ufield{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:52px;padding:6px 12px 6px 44px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);position:relative;cursor:text}
+.ufield:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.ufield>svg{position:absolute;left:14px;top:17px;color:var(--mute)}
+.ufield input{flex:1;min-width:160px;border:0;background:none;outline:none;font-size:16px;min-height:36px}
+#gChips{display:contents}
+.uchip{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:var(--acc2);color:var(--acc);font-size:14px;font-weight:600}
+.uchip button{border:0;background:none;color:inherit;width:22px;height:22px;border-radius:50%;padding:0;display:grid;place-items:center}
+.uchip button:hover{background:rgb(109 61 240/.15)}
+.usug{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgb(0 0 0/.12);max-height:220px;overflow-y:auto;z-index:2;padding:4px}
+.usug.open{display:block}
+.usug button{display:flex;width:100%;justify-content:space-between;gap:10px;padding:10px 12px;border:0;border-radius:8px;background:none;text-align:left}
+.usug button:hover,.usug button.act{background:var(--soft)}
+.usug small{color:var(--mute)}
+.usug .none{padding:10px 12px;color:var(--mute)}
+.bal{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--okbg);color:var(--ok);white-space:nowrap}
+.bal.low{background:var(--warnbg);color:var(--warn)}
+.bal.na{background:var(--soft);color:var(--mute)}
 .list .none{padding:10px 0;color:var(--mute)}
 .srch{position:relative;margin-bottom:22px}
 .srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
@@ -176,8 +194,15 @@ th.ec{width:1%}
   <div class="modal" role="dialog" aria-labelledby="gt">
     <div class="mh"><h3 id="gt">Grant model access</h3><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="mb">
-      <div class="lrow"><span class="lab">Users</span><span class="cnt" id="gUcnt"></span></div>
-      <div class="list users" id="gUsers"></div>
+      <div class="lrow"><label class="lab" for="gSearch">Users</label><span class="cnt" id="gUcnt"></span></div>
+      <div class="usearch" id="gUbox">
+        <div class="ufield">
+          <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span id="gChips"></span>
+          <input id="gSearch" type="text" autocomplete="off" placeholder="Search users by email" role="combobox" aria-expanded="false" aria-controls="gSug">
+        </div>
+        <div class="usug" id="gSug" role="listbox"></div>
+      </div>
       <div class="lrow"><span class="lab">Models</span>
         <div class="seg" role="tablist">
           <button type="button" role="tab" data-cat="image" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Image <b id="cImage"></b></button>
@@ -185,8 +210,6 @@ th.ec{width:1%}
         </div>
       </div>
       <div class="list models" id="gModels"></div>
-      <label class="lab" for="gLimit">Daily limit for each selected model</label>
-      <input class="inp" id="gLimit" type="number" min="1" placeholder="e.g. 100">
       <div class="err" id="gErr"></div>
     </div>
     <div class="mf"><button class="btn" data-close>Cancel</button><button class="btn pri" id="gSave">Save</button></div>
@@ -235,10 +258,10 @@ const MODELS=[
 const CREDIT_STEPS=[5,10,25];
 let g={cat:'image',users:new Set(),models:{}};
 let users=[
-  {id:1,email:'tech@zarvonis.com',role:'admin',status:'Active',cost:8.36,access:{'GPT Image':{limit:100,credits:20},'Nano Banana Pro':{limit:50,credits:10},'Seedream 5.5':{limit:20,credits:5}}},
+  {id:1,email:'tech@zarvonis.com',role:'admin',status:'Active',cost:8.36,access:{'GPT Image':{credits:20,used:8},'Nano Banana Pro':{credits:10,used:3},'Seedream 5.5':{credits:5,used:5}}},
   {id:2,email:'consultant@zarvonis.com',role:'admin',status:'Active',cost:0,access:{}},
   {id:3,email:'gourav@zarvonis.com',role:'admin',status:'Active',cost:0,access:{}},
-  {id:4,email:'amit@zarvonis.com',role:'admin',status:'Active',cost:2.10,access:{'Nano Banana 2':{limit:40,credits:0}}},
+  {id:4,email:'amit@zarvonis.com',role:'admin',status:'Active',cost:2.10,access:{'Nano Banana 2':{credits:15,used:12}}},
   {id:5,email:'urvashi@zarvonis.com',role:'admin',status:'Active',cost:0,access:{}}
 ];
 const sel=new Set();
@@ -328,23 +351,60 @@ $('#grantBtn').onclick=()=>openGrant([...sel]);
 function openGrant(ids){
   g={cat:'image',users:new Set(ids),models:{}};
   MODELS.forEach(m=>g.models[m.name]={on:false,credits:0});
-  $('#gLimit').value='';$('#gErr').textContent='';
+  $('#gErr').textContent='';$('#gSearch').value='';
   drawUsers();drawModels();open('#grantOv');
+  if(!ids.length)setTimeout(()=>$('#gSearch').focus(),50);
 }
 function drawUsers(){
-  $('#gUsers').innerHTML=users.map(u=>`<label><input type="checkbox" value="${u.id}" ${g.users.has(u.id)?'checked':''}>${esc(u.email)}</label>`).join('');
+  $('#gChips').innerHTML=[...g.users].map(id=>{const u=users.find(x=>x.id===id);return u?`<span class="uchip">${esc(u.email)}<button type="button" data-unsel="${u.id}" aria-label="Remove ${esc(u.email)}"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`:''}).join('');
   $('#gUcnt').textContent=g.users.size?`${g.users.size} selected`:'';
+  drawSug();
+}
+let sugIdx=0;
+function drawSug(){
+  const q=$('#gSearch').value.trim().toLowerCase(),box=$('#gSug');
+  const show=document.activeElement===$('#gSearch')&&q.length>0;
+  box.classList.toggle('open',show);$('#gSearch').setAttribute('aria-expanded',show);
+  if(!show)return;
+  const hits=users.filter(u=>!g.users.has(u.id)&&u.email.toLowerCase().includes(q));
+  sugIdx=Math.min(sugIdx,Math.max(hits.length-1,0));
+  box.innerHTML=hits.length?hits.map((u,i)=>`<button type="button" role="option" data-pick="${u.id}" class="${i===sugIdx?'act':''}">${esc(u.email)}<small>${esc(u.role)}</small></button>`).join(''):'<div class="none">No matching users</div>';
+}
+function pickUser(id){g.users.add(id);$('#gSearch').value='';sugIdx=0;drawUsers();drawModels();$('#gSearch').focus()}
+$('#gSearch').addEventListener('input',()=>{sugIdx=0;drawSug()});
+$('#gSearch').addEventListener('focus',drawSug);
+$('#gSearch').addEventListener('blur',()=>setTimeout(drawSug,150));
+$('#gSearch').addEventListener('keydown',e=>{
+  const opts=[...$('#gSug').querySelectorAll('[data-pick]')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!opts.length)return;e.preventDefault();sugIdx=(sugIdx+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;drawSug()}
+  else if(e.key==='Enter'){e.preventDefault();if(opts[sugIdx])pickUser(+opts[sugIdx].dataset.pick)}
+  else if(e.key==='Backspace'&&!e.target.value&&g.users.size){g.users.delete([...g.users].pop());drawUsers();drawModels()}
+});
+$('#gSug').addEventListener('mousedown',e=>{const b=e.target.closest('[data-pick]');if(b){e.preventDefault();pickUser(+b.dataset.pick)}});
+$('#gChips').addEventListener('click',e=>{const b=e.target.closest('[data-unsel]');if(b){g.users.delete(+b.dataset.unsel);drawUsers();drawModels();$('#gSearch').focus()}});
+$('#gUbox').querySelector('.ufield').addEventListener('click',e=>{if(!e.target.closest('button'))$('#gSearch').focus()});
+function balance(u,name){const a=u.access[name];return a?Math.max(a.credits-(a.used||0),0):null}
+function balTag(name){
+  const us=[...g.users].map(id=>users.find(x=>x.id===id)).filter(Boolean);
+  if(!us.length)return '';
+  if(us.length===1){const b=balance(us[0],name);
+    if(b===null)return '<span class="bal na" title="This user has no access to this model yet">No access</span>';
+    return `<span class="bal ${b<=5?'low':''}" title="${b} AI credits left for ${esc(us[0].email)}">${b} credits left</span>`}
+  const t=us.map(u=>{const b=balance(u,name);return `${u.email}: ${b===null?'no access':b+' credits left'}`}).join('\n');
+  const bs=us.map(u=>balance(u,name)).filter(b=>b!==null);
+  if(!bs.length)return `<span class="bal na" title="${esc(t)}">No access</span>`;
+  const lo=Math.min(...bs),hi=Math.max(...bs);
+  return `<span class="bal ${lo<=5?'low':''}" title="${esc(t)}">${lo===hi?lo:lo+'–'+hi} credits left</span>`;
 }
 function drawModels(){
   document.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.cat===g.cat;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   ['image','video'].forEach(c=>{const n=MODELS.filter(m=>m.cat===c&&g.models[m.name].on).length;$('#c'+c[0].toUpperCase()+c.slice(1)).textContent=n||''});
   const list=MODELS.filter(m=>m.cat===g.cat);
   $('#gModels').innerHTML=list.length?list.map(m=>{const s=g.models[m.name];return `<div class="mrow">
-    <label><input type="checkbox" data-m="${esc(m.name)}" ${s.on?'checked':''}>${esc(m.name)}</label>
+    <label><input type="checkbox" data-m="${esc(m.name)}" ${s.on?'checked':''}>${esc(m.name)}${balTag(m.name)}</label>
     <div class="cr"><span>${s.credits?s.credits+' credits':''}</span>${CREDIT_STEPS.map(n=>`<button type="button" data-add="${n}" data-m="${esc(m.name)}" title="Add ${n} credits">+${n}</button>`).join('')}${s.credits?`<button type="button" class="clr" data-clr data-m="${esc(m.name)}" title="Clear credits" aria-label="Clear credits">×</button>`:''}</div>
   </div>`}).join(''):'<div class="none">No models in this category yet</div>';
 }
-$('#gUsers').addEventListener('change',e=>{const id=+e.target.value;e.target.checked?g.users.add(id):g.users.delete(id);drawUsers()});
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{g.cat=b.dataset.cat;drawModels()});
 $('#gModels').addEventListener('change',e=>{const m=e.target.dataset.m;if(m){g.models[m].on=e.target.checked;drawModels()}});
 $('#gModels').addEventListener('click',e=>{
@@ -356,13 +416,11 @@ $('#gModels').addEventListener('click',e=>{
 $('#gSave').onclick=()=>{
   const us=[...g.users];
   const ms=MODELS.filter(m=>g.models[m.name].on);
-  const lim=parseInt($('#gLimit').value,10);
   if(!us.length)return $('#gErr').textContent='Select at least one user.';
   if(!ms.length)return $('#gErr').textContent='Select at least one model.';
-  if(!(lim>0))return $('#gErr').textContent='Enter a daily limit greater than 0.';
   let cr=0;
-  users.forEach(u=>{if(!us.includes(u.id))return;ms.forEach(m=>{const s=g.models[m.name];const a=u.access[m.name]||{limit:0,credits:0};u.access[m.name]={limit:lim,credits:a.credits+s.credits};cr+=s.credits})});
-  closeAll();render();toast(`Granted ${ms.length} model${ms.length>1?'s':''} to ${us.length} user${us.length>1?'s':''} (${lim}/day${cr?`, +${cr} credits`:''})`);
+  users.forEach(u=>{if(!us.includes(u.id))return;ms.forEach(m=>{const s=g.models[m.name];const a=u.access[m.name]||{credits:0,used:0};u.access[m.name]={credits:a.credits+s.credits,used:a.used||0};cr+=s.credits})});
+  closeAll();render();toast(`Granted ${ms.length} model${ms.length>1?'s':''} to ${us.length} user${us.length>1?'s':''} ${cr?` (+${cr} credits)`:''}`);
 };
 
 $('#addBtn').onclick=()=>{$('#aEmail').value='';$('#aRole').value='user';$('#aErr').textContent='';open('#addOv');setTimeout(()=>$('#aEmail').focus(),50)};
