@@ -113,27 +113,41 @@ th.ec{width:1%}
 .ov.open .modal{animation:mIn .2s ease-out}
 @keyframes ovIn{from{opacity:0}}
 @keyframes mIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
-.usum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
-.usum div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.usum small{display:block;color:var(--mute);font-size:13px;font-weight:500}
-.usum b{font-size:24px;font-weight:700}
-.usum .rem b{color:var(--ok)}
-.ucat{display:flex;align-items:center;gap:6px;margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-.ucat svg{width:15px;height:15px}
-.umod{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-.umod .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
-.umod .top b{font-weight:600}
-.umod .top span{font-size:14px;color:var(--mute);white-space:nowrap}
-.umod .top span strong{color:var(--ok);font-size:16px}
-.umod.low .top span strong{color:var(--warn)}
-.umod.out .top span strong{color:var(--red)}
-.bar{height:8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--ok)}
-.umod.low .bar i{background:var(--warn)}
-.umod.out .bar i{background:var(--red)}
-.umod .nums{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:13px;color:var(--mute)}
-.uempty{text-align:center;color:var(--mute);padding:28px 10px}
-@media(max-width:520px){.usum{grid-template-columns:1fr}.usum div{display:flex;justify-content:space-between;align-items:center}}
+#userOv{background:rgb(40 38 70/.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.modal.gp{width:min(100%,640px);max-height:calc(100vh - 32px);overflow:auto;padding:22px 26px 20px;border-radius:28px;color:#f1f0f7;
+  background:linear-gradient(160deg,rgb(78 74 104/.86),rgb(52 50 74/.86));border:1.5px solid rgb(255 255 255/.22);
+  backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:0 30px 70px rgb(10 8 30/.45),inset 0 1px 0 rgb(255 255 255/.12)}
+.gp .gh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 16px}
+.gp .gh h3{margin:0;font-size:15px;font-weight:600;color:#c9c6dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp .gx{width:34px;height:34px;border-radius:50%;border:1px solid rgb(255 255 255/.14);background:rgb(255 255 255/.06);color:#d6d3e6;display:grid;place-items:center;padding:0;flex:none}
+.gp .gx:hover{background:rgb(255 255 255/.14)}
+.gp .gx svg{width:16px;height:16px}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,4vw,48px);padding-bottom:16px;border-bottom:1px solid rgb(255 255 255/.12)}
+.gstat{display:flex;align-items:center;justify-content:center;gap:14px;min-height:56px;border-radius:16px;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14)}
+.gstat svg{width:30px;height:30px;fill:none;stroke:#b79cff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gstat.rem svg{stroke:#6fdc84}
+.gstat b{font-size:26px;font-weight:700;color:#fff}
+.glist{margin-top:2px;border-radius:14px;background:rgb(0 0 0/.08);padding:4px 12px 4px 10px;border-bottom:1px solid rgb(255 255 255/.12)}
+.grow{display:grid;grid-template-columns:42px minmax(0,1.1fr) minmax(80px,1.4fr) auto;align-items:center;gap:20px;min-height:72px}
+.grow{position:relative}
+.grow+.grow::before{content:"";position:absolute;top:0;left:62px;right:0;border-top:1px solid rgb(255 255 255/.1)}
+.gi{width:42px;height:42px;border-radius:10px;background:rgb(255 255 255/.06);display:grid;place-items:center}
+.gi svg{width:26px;height:26px;fill:none;stroke:#b79cff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gn{font-weight:600;font-size:17px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb>div{width:100%;height:12px;border-radius:999px;background:rgb(255 255 255/.18);overflow:hidden}
+.gb i{display:block;height:100%;border-radius:999px;background:#6fdc84}
+.grow.low .gb i{background:#f0a24a}
+.gv{text-align:right;min-width:84px;font-size:19px;font-weight:600;color:#c9c6dc;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gv strong{color:#6fdc84;font-weight:700}
+.grow.low .gv strong{color:#f0a24a}
+.grow.out .gv strong{color:#ff5d6c}
+.gempty{text-align:center;color:#c9c6dc;padding:26px 10px}
+.gf{display:flex;justify-content:flex-end;margin-top:16px}
+.gf button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgb(183 156 255/.5);background:rgb(124 77 255/.28);color:#fff;font-weight:600}
+.gf button:hover{background:rgb(124 77 255/.45)}
+.gp :focus-visible{outline-color:#b79cff}
+@media(max-width:560px){.gp{padding:18px 16px}.gstats{gap:8px}.gstat{gap:8px}.gstat svg{width:22px;height:22px}.gstat b{font-size:20px}.grow{grid-template-columns:36px 1fr auto;gap:12px;row-gap:0}.gb{grid-column:2/4;grid-row:2;padding-bottom:12px}.grow+.grow::before{left:48px}.gi{width:36px;height:36px}.gn{font-size:15px}.gv{font-size:16px}}
 .modal{background:var(--card);border-radius:20px;width:min(100%,668px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgb(0 0 0/.25)}
 .modal.sm{width:min(100%,612px)}
 .mh{display:flex;justify-content:space-between;align-items:center;padding:24px 34px;border-bottom:1px solid var(--line)}
@@ -223,10 +237,10 @@ th.ec{width:1%}
 </div>
 
 <div class="ov" id="userOv">
-  <div class="modal" role="dialog" aria-labelledby="ut">
-    <div class="mh"><div><h3 id="ut">AI model credits</h3><div class="cnt" id="uEmail"></div></div><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="mb" id="uBody"></div>
-    <div class="mf"><button class="btn" data-close>Close</button><button class="btn pri" id="uGrant">Grant credits</button></div>
+  <div class="modal gp" role="dialog" aria-labelledby="ut">
+    <div class="gh"><h3 id="ut"></h3><button class="gx" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="uBody"></div>
+    <div class="gf"><button type="button" id="uGrant">+ Grant credits</button></div>
   </div>
 </div>
 
@@ -316,20 +330,29 @@ function render(){
 function open(id){$(id).classList.add('open')}
 function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'))}
 let userFor=null;
+const gIc={
+  cube:'<svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg>',
+  layers:'<svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>',
+  spark:'<svg viewBox="0 0 24 24"><path d="M12 2.5c.6 5 3.5 8.2 9 9.5-5.5 1.3-8.4 4.5-9 9.5-.6-5-3.5-8.2-9-9.5 5.5-1.3 8.4-4.5 9-9.5z"/></svg>',
+  image:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+  video:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="2"/><path d="M16 10.5l5.5-3.5v10L16 13.5z"/></svg>'
+};
 function showUser(u){
   userFor=u.id;
   const catOf=n=>(MODELS.find(m=>m.name===n)||{cat:'image'}).cat;
-  const names=Object.keys(u.access);
-  const rows=names.map(n=>{const a=u.access[n],tot=a.credits||0,used=Math.min(a.used||0,tot),rem=tot-used;return{n,tot,used,rem}});
+  const rows=Object.keys(u.access).map(n=>{const a=u.access[n],tot=a.credits||0,used=Math.min(a.used||0,tot);return{n,tot,used,rem:tot-used,cat:catOf(n)}})
+    .sort((a,b)=>(a.cat===b.cat?0:a.cat==='image'?-1:1));
   const T=rows.reduce((t,x)=>t+x.tot,0),R=rows.reduce((t,x)=>t+x.rem,0);
-  const card=x=>{const pct=x.tot?Math.round(x.rem/x.tot*100):0,cls=x.rem===0?'out':pct<=25?'low':'';
-    return `<div class="umod ${cls}"><div class="top"><b>${esc(x.n)}</b><span><strong>${x.rem}</strong> of ${x.tot} credits left</span></div>
-    <div class="bar" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div>
-    <div class="nums"><span>Allocated: ${x.tot}</span><span>Used: ${x.used}</span><span>Remaining: ${x.rem}</span></div></div>`};
-  const sec=c=>{const l=rows.filter(x=>catOf(x.n)===c);return l.length?`<div class="ucat">${catIcon[c]}${c==='image'?'Image':'Video'} models</div>`+l.map(card).join(''):''};
-  $('#uEmail').textContent=u.email;
-  $('#uBody').innerHTML=rows.length?`<div class="usum"><div><small>Models assigned</small><b>${rows.length}</b></div><div><small>Total allocated</small><b>${T}</b></div><div class="rem"><small>Remaining</small><b>${R}</b></div></div>${sec('image')}${sec('video')}`
-    :'<div class="uempty">No AI models have been assigned to this employee yet.</div>';
+  const stat=(ic,v,label,cls='')=>`<div class="gstat ${cls}" title="${label}" role="group" aria-label="${label}: ${v}">${gIc[ic]}<b>${v}</b></div>`;
+  const row=x=>{const pct=x.tot?Math.round(x.rem/x.tot*100):0,cls=x.rem===0?'out':pct<=25?'low':'';
+    return `<div class="grow ${cls}" title="${esc(x.n)}: ${x.tot} allocated, ${x.used} used, ${x.rem} remaining">
+      <div class="gi" aria-hidden="true">${gIc[x.cat]}</div>
+      <div class="gn">${esc(x.n)}</div>
+      <div class="gb"><div role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div></div>
+      <div class="gv"><span><strong>${x.rem}</strong> / ${x.tot}</span></div></div>`};
+  $('#ut').textContent=u.email;
+  $('#uBody').innerHTML=(rows.length?'':'')+`<div class="gstats">${stat('cube',rows.length,'Models assigned')}${stat('layers',T,'Total credits allocated')}${stat('spark',R,'Credits remaining','rem')}</div>`+
+    (rows.length?`<div class="glist">${rows.map(row).join('')}</div>`:'<div class="gempty">No AI models have been assigned to this employee yet.</div>');
   open('#userOv');
 }
 $('#uGrant').onclick=()=>{const id=userFor;closeAll();openGrant([id])};
