@@ -78,26 +78,8 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--acc);cursor:point
 .tsrch input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2);background:var(--card)}
 .em{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:340px}
 th.ec{width:1%}
-.mchip{position:relative;flex:none;margin-right:40px;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--acc);border-radius:10px;background:var(--acc2);color:var(--acc);padding:0}
-.mchip svg{width:18px;height:18px}
-.mchip i{position:absolute;top:-9px;right:-11px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--acc);color:#fff;font:700 11px/19px Inter,sans-serif;font-style:normal;border:2px solid var(--card);box-sizing:content-box}
-.mchip.zero{border-color:var(--line);background:var(--soft);color:var(--mute)}
-.mchip.zero i{background:var(--mute)}
-.mchip:hover{filter:brightness(.97)}
-.pop{position:fixed;z-index:15;width:280px;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgb(0 0 0/.18);display:none}
-.pop.open{display:block}
-.pop .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.pop .ph b{font-size:15px}
-.pop .ph small{display:block;color:var(--mute);font-size:13px;font-weight:400}
-.pop .pb{padding:6px 16px 14px;max-height:340px;overflow:auto}
-.pop h4{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px}
-.pop h4 svg{width:15px;height:15px}
-.pop .pr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-.pop .pr:last-child{border-bottom:0}
-.pop .pr span{color:var(--mute);font-size:13px;white-space:nowrap}
-.pop .pe{color:var(--mute);padding:14px 0 4px;font-size:14px}
-.pop .pf{padding:0 16px 16px}
-.pop .pf .btn{width:100%;justify-content:center;min-height:40px}
+.uname{border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:6px;font-weight:500;color:var(--ink);text-align:left;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s,background .15s}
+.uname:hover{color:var(--acc);text-decoration-color:currentColor;background:var(--acc2)}
 .sample{font-size:13px;color:var(--mute);margin:12px 4px 0}
 @media(max-width:700px){main{padding:20px 16px}.chead{padding:16px}}
 </style>
@@ -127,7 +109,31 @@ th.ec{width:1%}
 
 <style>
 .ov{position:fixed;inset:0;background:rgb(20 20 25/.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-.ov.open{display:flex}
+.ov.open{display:flex;animation:ovIn .18s ease-out}
+.ov.open .modal{animation:mIn .2s ease-out}
+@keyframes ovIn{from{opacity:0}}
+@keyframes mIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.usum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.usum div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.usum small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.usum b{font-size:24px;font-weight:700}
+.usum .rem b{color:var(--ok)}
+.ucat{display:flex;align-items:center;gap:6px;margin:18px 0 8px;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ucat svg{width:15px;height:15px}
+.umod{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.umod .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.umod .top b{font-weight:600}
+.umod .top span{font-size:14px;color:var(--mute);white-space:nowrap}
+.umod .top span strong{color:var(--ok);font-size:16px}
+.umod.low .top span strong{color:var(--warn)}
+.umod.out .top span strong{color:var(--red)}
+.bar{height:8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--ok)}
+.umod.low .bar i{background:var(--warn)}
+.umod.out .bar i{background:var(--red)}
+.umod .nums{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:13px;color:var(--mute)}
+.uempty{text-align:center;color:var(--mute);padding:28px 10px}
+@media(max-width:520px){.usum{grid-template-columns:1fr}.usum div{display:flex;justify-content:space-between;align-items:center}}
 .modal{background:var(--card);border-radius:20px;width:min(100%,668px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgb(0 0 0/.25)}
 .modal.sm{width:min(100%,612px)}
 .mh{display:flex;justify-content:space-between;align-items:center;padding:24px 34px;border-bottom:1px solid var(--line)}
@@ -216,6 +222,14 @@ th.ec{width:1%}
   </div>
 </div>
 
+<div class="ov" id="userOv">
+  <div class="modal" role="dialog" aria-labelledby="ut">
+    <div class="mh"><div><h3 id="ut">AI model credits</h3><div class="cnt" id="uEmail"></div></div><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mb" id="uBody"></div>
+    <div class="mf"><button class="btn" data-close>Close</button><button class="btn pri" id="uGrant">Grant credits</button></div>
+  </div>
+</div>
+
 <div class="ov" id="addOv">
   <div class="modal sm" role="dialog" aria-labelledby="at">
     <div class="mh"><h3 id="at">Create User</h3><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -239,7 +253,6 @@ th.ec{width:1%}
   </div>
 </div>
 
-<div class="pop" id="pop" role="dialog" aria-label="Issued AI models"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -277,7 +290,6 @@ const ic={
 };
 let tt;
 const catIcon={image:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',video:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>'};
-function modelChip(u){const n=Object.keys(u.access).length;return `<svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg><i>${n}</i>`}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
 function visible(){const q=($('#uSearch').value||'').trim().toLowerCase();return users.filter(u=>!q||u.email.toLowerCase().includes(q)||nameOf(u.email).includes(q))}
@@ -286,7 +298,7 @@ function render(){
   $('#rows').innerHTML=vis.length?vis.map(u=>`<tr>
     <td><input type="checkbox" data-sel="${u.id}" ${sel.has(u.id)?'checked':''} aria-label="Select ${esc(u.email)}"></td>
     <td>${u.id}</td>
-    <td><div class="em">${esc(u.email)}<button type="button" class="mchip ${Object.keys(u.access).length?'':'zero'}" data-models="${u.id}" aria-haspopup="dialog" title="${Object.keys(u.access).length} AI model(s) assigned — click to view" aria-label="${Object.keys(u.access).length} AI models assigned">${modelChip(u)}</button></div></td>
+    <td><div class="em"><button type="button" class="uname" data-user="${u.id}" aria-haspopup="dialog" aria-label="${esc(u.email)}, view AI model credits">${esc(u.email)}</button></div></td>
     <td><span class="role ${u.role}">${u.role}</span></td>
     <td><span class="st ${u.status==='Paused'?'paused':''}">${u.status}</span></td>
     <td><span class="cost ${u.cost>0?'on':''}">$${u.cost.toFixed(2)}</span></td>
@@ -302,33 +314,35 @@ function render(){
 }
 
 function open(id){$(id).classList.add('open')}
-function closePop(){$('#pop').classList.remove('open');popFor=null}
-function closeAll(){closePop();document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'))}
-let popFor=null;
-function showPop(btn,u){
-  const p=$('#pop');
+function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'))}
+let userFor=null;
+function showUser(u){
+  userFor=u.id;
   const catOf=n=>(MODELS.find(m=>m.name===n)||{cat:'image'}).cat;
   const names=Object.keys(u.access);
-  const sec=c=>{const l=names.filter(n=>catOf(n)===c);return l.length?`<h4>${catIcon[c]}${c==='image'?'Image':'Video'} models</h4>`+l.map(n=>`<div class="pr">${esc(n)}</div>`).join(''):''};
-  p.innerHTML=`<div class="ph"><div><b>Issued AI models</b><small>${esc(u.email)}</small></div><button class="ib" data-pclose aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="pb">${names.length?sec('image')+sec('video'):'<div class="pe">No AI models have been issued to this user yet.</div>'}</div>`;
-  p.classList.add('open');popFor=u.id;
-  const r=btn.getBoundingClientRect(),w=p.offsetWidth,hh=p.offsetHeight;
-  let x=r.right+10,y=r.top-8;
-  if(x+w>innerWidth-12)x=Math.max(12,r.left+r.width/2-w/2),y=r.bottom+8;
-  if(y+hh>innerHeight-12)y=Math.max(12,innerHeight-12-hh);
-  p.style.left=x+'px';p.style.top=y+'px';
+  const rows=names.map(n=>{const a=u.access[n],tot=a.credits||0,used=Math.min(a.used||0,tot),rem=tot-used;return{n,tot,used,rem}});
+  const T=rows.reduce((t,x)=>t+x.tot,0),R=rows.reduce((t,x)=>t+x.rem,0);
+  const card=x=>{const pct=x.tot?Math.round(x.rem/x.tot*100):0,cls=x.rem===0?'out':pct<=25?'low':'';
+    return `<div class="umod ${cls}"><div class="top"><b>${esc(x.n)}</b><span><strong>${x.rem}</strong> of ${x.tot} credits left</span></div>
+    <div class="bar" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div>
+    <div class="nums"><span>Allocated: ${x.tot}</span><span>Used: ${x.used}</span><span>Remaining: ${x.rem}</span></div></div>`};
+  const sec=c=>{const l=rows.filter(x=>catOf(x.n)===c);return l.length?`<div class="ucat">${catIcon[c]}${c==='image'?'Image':'Video'} models</div>`+l.map(card).join(''):''};
+  $('#uEmail').textContent=u.email;
+  $('#uBody').innerHTML=rows.length?`<div class="usum"><div><small>Models assigned</small><b>${rows.length}</b></div><div><small>Total allocated</small><b>${T}</b></div><div class="rem"><small>Remaining</small><b>${R}</b></div></div>${sec('image')}${sec('video')}`
+    :'<div class="uempty">No AI models have been assigned to this employee yet.</div>';
+  open('#userOv');
 }
+$('#uGrant').onclick=()=>{const id=userFor;closeAll();openGrant([id])};
 let confirmFn=null;
 function confirmBox(msg,fn){$('#cMsg').textContent=msg;confirmFn=fn;open('#confOv')}
 
 $('#rows').addEventListener('change',e=>{const id=+e.target.dataset.sel;if(!id)return;e.target.checked?sel.add(id):sel.delete(id);render()});
 $('#all').addEventListener('change',e=>{visible().forEach(u=>e.target.checked?sel.add(u.id):sel.delete(u.id));render()});
-$('#uSearch').addEventListener('input',()=>{closePop();render()});
+$('#uSearch').addEventListener('input',render);
 
 $('#rows').addEventListener('click',e=>{
-  const mc=e.target.closest('[data-models]');
-  if(mc){const u=users.find(x=>x.id===+mc.dataset.models);if(popFor===u.id)closePop();else showPop(mc,u);e.stopPropagation();return}
+  const un=e.target.closest('[data-user]');
+  if(un)return showUser(users.find(x=>x.id===+un.dataset.user));
   const b=e.target.closest('[data-act]');if(!b)return;
   const u=users.find(x=>x.id===+b.dataset.id);
   const a=b.dataset.act;
@@ -437,12 +451,6 @@ $('#aEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('#aSave').click
 
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeAll()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-$('#pop').addEventListener('click',e=>{
-  if(e.target.closest('[data-pclose]'))return closePop();
-  const g2=e.target.closest('[data-pgrant]');if(g2){closePop();openGrant([+g2.dataset.pgrant])}
-});
-document.addEventListener('click',e=>{if(popFor&&!e.target.closest('#pop'))closePop()});
-addEventListener('scroll',closePop,true);addEventListener('resize',closePop);
 
 $('#theme').onclick=()=>{
   const r=document.documentElement;
