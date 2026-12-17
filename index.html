@@ -125,32 +125,23 @@ tr.xopen td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
 .xwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
 .xwrap.open{grid-template-rows:1fr}
 .xin{overflow:hidden;min-height:0}
-.xbox{position:sticky;left:12px;box-sizing:border-box;width:calc(var(--vw,100%) - 24px);margin:0 12px 16px;padding:18px 20px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--soft);box-shadow:inset 3px 0 0 var(--acc);opacity:0;transform:translateY(-6px);transition:opacity .22s ease .05s,transform .22s ease .05s}
-.xwrap.open .xbox{opacity:1;transform:none}
-.xhd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.xhd h4{margin:0;font-size:15px;font-weight:700}
-.xstats{display:flex;gap:10px;flex-wrap:wrap}
-.xstat{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mute)}
-.xstat b{font-size:16px;color:var(--ink)}
-.xstat.rem b{color:var(--ok)}
-.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.xcard{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.xct{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.xct .gi{width:30px;height:30px;border-radius:8px;background:var(--acc2);display:grid;place-items:center;flex:none}
-.xct .gi svg{width:17px;height:17px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.xct b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.xct small{display:block;font-size:12px;color:var(--mute);font-weight:500}
-.xnum{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
-.xnum strong{font-size:22px;color:var(--ok);line-height:1}
-.xnum span{color:var(--mute);font-size:13px}
-.xcard.low .xnum strong{color:var(--warn)}
-.xcard.out .xnum strong{color:var(--red)}
-.xbar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
-.xbar i{display:block;height:100%;border-radius:999px;background:var(--ok)}
-.xcard.low .xbar i{background:var(--warn)}
-.xcard.out .xbar i{background:var(--red)}
-.xft{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--mute)}
-.xempty{color:var(--mute);padding:4px 0}
+.xbox{position:sticky;left:12px;box-sizing:border-box;width:calc(var(--vw,100%) - 24px);margin:0 12px 12px;padding:10px 14px 12px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--card);opacity:0;transition:opacity .2s ease .05s}
+.xwrap.open .xbox{opacity:1}
+.xhd{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.xhd b{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.xhd span{margin-left:auto}
+.xhd strong{color:var(--ok);font-weight:700}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px}
+.xm{display:grid;grid-template-columns:16px minmax(0,1fr) 64px 48px;align-items:center;gap:10px;min-height:34px;border-bottom:1px dashed var(--line);font-size:13px}
+.xm svg{width:15px;height:15px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xm .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xm .b{height:4px;border-radius:999px;background:var(--line);overflow:hidden}
+.xm .b i{display:block;height:100%;border-radius:999px;background:var(--ok)}
+.xm .v{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.xm .v strong{color:var(--ink);font-weight:600}
+.xm.low .b i{background:var(--warn)}.xm.low .v strong{color:var(--warn)}
+.xm.out .b i{background:var(--red)}.xm.out .v strong{color:var(--red)}
+.xempty{color:var(--mute);font-size:13px;padding:6px 0 2px}
 @media(prefers-reduced-motion:reduce){.xwrap,.xbox{transition:none}}
 @media(prefers-reduced-motion:reduce){.gp,.gp.open{transition:none}}
 .modal{background:var(--card);border-radius:20px;width:min(100%,668px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgb(0 0 0/.25)}
@@ -391,15 +382,10 @@ function detailRow(u){
     .sort((a,b)=>(a.cat===b.cat?0:a.cat==='image'?-1:1));
   const T=rows.reduce((t,x)=>t+x.tot,0),R=rows.reduce((t,x)=>t+x.rem,0);
   const card=x=>{const pct=x.tot?Math.round(x.rem/x.tot*100):0,cls=x.rem===0?'out':pct<=25?'low':'';
-    return `<div class="xcard ${cls}">
-      <div class="xct"><div class="gi" aria-hidden="true">${gIc[x.cat]}</div><div style="min-width:0"><b>${esc(x.n)}</b><small>${x.cat==='image'?'Image':'Video'} model</small></div></div>
-      <div class="xnum"><strong>${x.rem}</strong><span>of ${x.tot} credits left</span></div>
-      <div class="xbar" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div>
-      <div class="xft"><span>Allocated ${x.tot}</span><span>Used ${x.used}</span></div></div>`};
+    return `<div class="xm ${cls}" title="${esc(x.n)} · ${x.cat==='image'?'Image':'Video'} model · ${x.tot} allocated, ${x.used} used, ${x.rem} left">${gIc[x.cat]}<span class="n">${esc(x.n)}</span><div class="b" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div><span class="v"><strong>${x.rem}</strong>/${x.tot}</span></div>`};
   return `<tr class="xrow"><td colspan="7"><div class="xwrap ${expAnim?'':'open'}" id="x${u.id}" role="region" aria-label="AI models and credits for ${esc(u.email)}"><div class="xin"><div class="xbox">
-    <div class="xhd"><h4>Assigned AI models</h4>
-      <div class="xstats"><div class="xstat">Models <b>${rows.length}</b></div><div class="xstat">Allocated <b>${T}</b></div><div class="xstat rem">Remaining <b>${R}</b></div></div></div>
-    ${rows.length?`<div class="xgrid">${rows.map(card).join('')}</div>`:'<div class="xempty">No AI models have been assigned to this employee yet.</div>'}
+    <div class="xhd"><b>AI models</b>${rows.length?`· ${rows.length}<span><strong>${R}</strong> of ${T} credits left</span>`:''}</div>
+    ${rows.length?`<div class="xgrid">${rows.map(card).join('')}</div>`:'<div class="xempty">No AI models assigned yet.</div>'}
   </div></div></div></td></tr>`;
 }
 function fitX(){const sc=document.querySelector('.scroll');if(sc)sc.style.setProperty('--vw',sc.clientWidth+'px')}
