@@ -113,31 +113,35 @@ th.ec{width:1%}
 .ov.open .modal{animation:mIn .2s ease-out}
 @keyframes ovIn{from{opacity:0}}
 @keyframes mIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
-.gp{position:fixed;z-index:15;width:min(380px,calc(100vw - 24px));padding:14px;border-radius:18px;color:#17171c;
-  background:rgb(255 255 255/.72);border:1px solid rgb(255 255 255/.9);
-  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
-  box-shadow:0 16px 40px rgb(40 30 90/.16),0 2px 6px rgb(40 30 90/.06),inset 0 0 0 1px rgb(109 61 240/.06);
-  opacity:0;transform:translateY(4px) scale(.98);transform-origin:left top;pointer-events:none;visibility:hidden;transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
-.gp.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .16s ease,transform .16s ease}
-.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:12px;border-bottom:1px solid rgb(23 23 28/.08)}
-.gstat{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:11px;background:rgb(255 255 255/.6);border:1px solid rgb(23 23 28/.07)}
-.gstat svg{width:19px;height:19px;fill:none;stroke:#6d3df0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gstat.rem svg{stroke:#2f9e5b}
-.gstat b{font-size:17px;font-weight:700;color:#17171c}
-.glist{margin-top:8px}
-.grow{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) 84px 52px;align-items:center;gap:12px;min-height:46px}
-.grow+.grow::before{content:"";position:absolute;top:0;left:42px;right:0;border-top:1px solid rgb(23 23 28/.07)}
-.gi{width:30px;height:30px;border-radius:8px;background:rgb(109 61 240/.09);display:grid;place-items:center}
-.gi svg{width:17px;height:17px;fill:none;stroke:#6d3df0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gn{font-weight:600;font-size:14px;color:#17171c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gb>div{width:100%;height:7px;border-radius:999px;background:rgb(23 23 28/.08);overflow:hidden}
+.uname{display:inline-flex;align-items:center;gap:6px}
+.uname .chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;color:var(--mute);transition:transform .16s ease}
+.uname[aria-expanded=true]{color:var(--acc);background:var(--acc2)}
+.uname[aria-expanded=true] .chev{transform:rotate(180deg);color:var(--acc)}
+.gp{position:fixed;z-index:15;width:min(330px,calc(100vw - 24px));padding:6px;border-radius:12px;color:#17171c;
+  background:rgb(255 255 255/.86);border:1px solid rgb(23 23 28/.1);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:0 12px 32px rgb(40 30 90/.16),0 2px 6px rgb(40 30 90/.06);
+  opacity:0;transform:translateY(-4px);transform-origin:top left;pointer-events:none;visibility:hidden;transition:opacity .14s ease,transform .14s ease,visibility 0s .14s}
+.gp.up{transform:translateY(4px)}
+.gp.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .14s ease,transform .14s ease}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px 8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b6b78}
+.gh span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
+.gh b{color:#2f9e5b;font-weight:700}
+.glist{list-style:none;margin:0;padding:4px 0 0;border-top:1px solid rgb(23 23 28/.08);max-height:min(320px,60vh);overflow-y:auto}
+.grow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.grow:hover{background:rgb(109 61 240/.07)}
+.gi{width:28px;height:28px;border-radius:7px;background:rgb(109 61 240/.09);display:grid;place-items:center}
+.gi svg{width:16px;height:16px;fill:none;stroke:#6d3df0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gn{font-weight:600;font-size:14px;line-height:1.2;color:#17171c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb{margin-top:6px;height:4px;border-radius:999px;background:rgb(23 23 28/.08);overflow:hidden}
 .gb i{display:block;height:100%;border-radius:999px;background:#34b36a}
 .grow.low .gb i{background:#e08a2e}
-.gv{text-align:right;font-size:14px;font-weight:600;color:#6b6b78;white-space:nowrap;font-variant-numeric:tabular-nums}
-.gv strong{color:#2f9e5b;font-weight:700}
+.grow.out .gb i{background:#d64545}
+.gv{text-align:right;font-size:13px;color:#6b6b78;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.25}
+.gv strong{display:block;font-size:14px;color:#2f9e5b;font-weight:700}
 .grow.low .gv strong{color:#c8741f}
 .grow.out .gv strong{color:#d64545}
-.gempty{text-align:center;color:#6b6b78;font-size:14px;padding:14px 6px 4px}
+.gempty{color:#6b6b78;font-size:14px;padding:10px 10px 12px;border-top:1px solid rgb(23 23 28/.08)}
 @media(prefers-reduced-motion:reduce){.gp,.gp.open{transition:none}}
 .modal{background:var(--card);border-radius:20px;width:min(100%,668px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgb(0 0 0/.25)}
 .modal.sm{width:min(100%,612px)}
@@ -227,7 +231,7 @@ th.ec{width:1%}
   </div>
 </div>
 
-<div class="gp" id="uPop" role="dialog" aria-label="AI model credits"></div>
+<div class="gp" id="uPop" role="region" aria-label="AI model credits"></div>
 
 <div class="ov" id="addOv">
   <div class="modal sm" role="dialog" aria-labelledby="at">
@@ -297,7 +301,7 @@ function render(){
   $('#rows').innerHTML=vis.length?vis.map(u=>`<tr>
     <td><input type="checkbox" data-sel="${u.id}" ${sel.has(u.id)?'checked':''} aria-label="Select ${esc(u.email)}"></td>
     <td>${u.id}</td>
-    <td><div class="em"><button type="button" class="uname" data-user="${u.id}" aria-haspopup="dialog" aria-label="${esc(u.email)}, view AI model credits">${esc(u.email)}</button></div></td>
+    <td><div class="em"><button type="button" class="uname" data-user="${u.id}" aria-expanded="false" aria-controls="uPop" title="View assigned AI models and credits">${esc(u.email)}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></td>
     <td><span class="role ${u.role}">${u.role}</span></td>
     <td><span class="st ${u.status==='Paused'?'paused':''}">${u.status}</span></td>
     <td><span class="cost ${u.cost>0?'on':''}">$${u.cost.toFixed(2)}</span></td>
@@ -328,22 +332,20 @@ function showUser(u,anchor){
   const rows=Object.keys(u.access).map(n=>{const a=u.access[n],tot=a.credits||0,used=Math.min(a.used||0,tot);return{n,tot,used,rem:tot-used,cat:catOf(n)}})
     .sort((a,b)=>(a.cat===b.cat?0:a.cat==='image'?-1:1));
   const T=rows.reduce((t,x)=>t+x.tot,0),R=rows.reduce((t,x)=>t+x.rem,0);
-  const stat=(ic,v,label,cls='')=>`<div class="gstat ${cls}" title="${label}" role="group" aria-label="${label}: ${v}">${gIc[ic]}<b>${v}</b></div>`;
   const row=x=>{const pct=x.tot?Math.round(x.rem/x.tot*100):0,cls=x.rem===0?'out':pct<=25?'low':'';
-    return `<div class="grow ${cls}" title="${esc(x.n)}: ${x.tot} allocated, ${x.used} used, ${x.rem} remaining">
+    return `<li class="grow ${cls}">
       <div class="gi" aria-hidden="true">${gIc[x.cat]}</div>
-      <div class="gn">${esc(x.n)}</div>
-      <div class="gb"><div role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div></div>
-      <div class="gv"><span><strong>${x.rem}</strong> / ${x.tot}</span></div></div>`};
+      <div><div class="gn">${esc(x.n)}</div><div class="gb" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div></div>
+      <div class="gv"><strong>${x.rem} left</strong>of ${x.tot} credits</div></li>`};
   const p=$('#uPop');
-  p.setAttribute('aria-label',`AI model credits for ${u.email}`);
-  p.innerHTML=`<div class="gstats">${stat('cube',rows.length,'Models assigned')}${stat('layers',T,'Total credits allocated')}${stat('spark',R,'Credits remaining','rem')}</div>`+
-    (rows.length?`<div class="glist">${rows.map(row).join('')}</div>`:'<div class="gempty">No AI models have been assigned to this employee yet.</div>');
+  p.setAttribute('aria-label',`AI models and credits for ${u.email}`);
+  p.innerHTML=`<div class="gh">Assigned AI models${rows.length?`<span><b>${R}</b> of ${T} credits left</span>`:''}</div>`+
+    (rows.length?`<ul class="glist">${rows.map(row).join('')}</ul>`:'<div class="gempty">No AI models assigned yet.</div>');
   const r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,M=12;
-  let x=r.right+10,y=r.top+r.height/2-22;
-  if(x+w>innerWidth-M){x=Math.min(Math.max(M,r.left),innerWidth-M-w);y=r.bottom+8}
-  if(y+h>innerHeight-M)y=Math.max(M,(x===r.right+10?innerHeight-M-h:r.top-8-h));
-  p.style.left=x+'px';p.style.top=y+'px';
+  const x=Math.min(Math.max(M,r.left),innerWidth-M-w);
+  const up=r.bottom+6+h>innerHeight-M&&r.top-6-h>=M;
+  p.classList.toggle('up',up);
+  p.style.left=x+'px';p.style.top=(up?r.top-6-h:r.bottom+6)+'px';
   p.classList.add('open');anchor.setAttribute('aria-expanded','true');
 }
 function closeUser(){const p=$('#uPop');if(!p.classList.contains('open'))return;p.classList.remove('open');document.querySelectorAll('[data-user][aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));userFor=null}
