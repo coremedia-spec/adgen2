@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdGen admin portal</title>
-<meta name="claude:search" content="An admin portal for an ad generation tool where an administrator manages users. It shows a users table with role, status and month-to-date usage cost, plus actions to grant model access and AI credits, reset usage and quotas, pause or delete users, and add new users. Clean light interface with a violet accent, similar to a SaaS admin console.">
+<meta name="claude:search" content="An admin portal for an ad generation tool where an administrator manages users. It shows a users table with role, status and month-to-date usage cost, plus actions to grant model access and AI credits, a 15-day usage chart per user, reset usage and quotas, pause or delete users, and add new users. Clean light interface with a violet accent, similar to a SaaS admin console.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -145,6 +145,32 @@ th.ec{width:1%}
 @media(prefers-reduced-motion:reduce){.gp,.gp.open{transition:none}}
 .modal{background:var(--card);border-radius:20px;width:min(100%,668px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgb(0 0 0/.25)}
 .modal.sm{width:min(100%,612px)}
+.modal.uw{width:min(100%,960px);position:relative;overflow:hidden;background:
+  radial-gradient(600px 260px at 100% 0,rgb(124 77 255/.08),transparent 70%),
+  radial-gradient(500px 240px at 0 100%,rgb(124 77 255/.07),transparent 70%),var(--card)}
+.uwb{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0}
+.uwb aside{padding-right:28px;border-right:1px solid var(--line)}
+.uwb section{padding-left:28px}
+.utot{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:14px;color:#fff;background:linear-gradient(135deg,#2a2753,#35306a);box-shadow:0 8px 20px rgb(42 39 83/.25);margin-bottom:16px}
+.utot::after{content:"";position:absolute;right:-30px;bottom:-60px;width:220px;height:110px;border-radius:50%;background:linear-gradient(90deg,transparent,rgb(124 77 255/.7))}
+.utot svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;position:relative;z-index:1}
+.utot div{position:relative;z-index:1}
+.utot small{display:block;font-size:15px;opacity:.9}
+.utot b{font-size:34px;line-height:1.1}
+.umods{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.umods li{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}
+.umods li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.umods li b{font-size:20px}
+.sw{width:16px;height:16px;border-radius:4px;flex:none}
+.uwb h4{margin:0 0 10px;font-size:19px;font-weight:700}
+.uchart svg{display:block;width:100%;height:auto;overflow:visible}
+.uchart text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}
+.uchart .bub rect{fill:var(--card);stroke:var(--line)}
+.uchart .bub text{font-weight:700;fill:var(--ink);font-size:14px}
+.ulegend{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
+.ulegend li{display:flex;align-items:center;gap:8px;font-weight:500}
+.uempty2{color:var(--mute);padding:6px 2px}
+@media(max-width:760px){.uwb{grid-template-columns:1fr}.uwb aside{padding:0 0 20px;border-right:0;border-bottom:1px solid var(--line)}.uwb section{padding:20px 0 0}}
 .mh{display:flex;justify-content:space-between;align-items:center;padding:24px 34px;border-bottom:1px solid var(--line)}
 .mh h3{margin:0;font-size:21px;font-weight:600}
 .mb{padding:24px 34px;overflow:auto}
@@ -233,6 +259,24 @@ th.ec{width:1%}
 
 <div class="gp" id="uPop" role="region" aria-label="AI model credits"></div>
 
+<div class="ov" id="usageOv">
+  <div class="modal uw" role="dialog" aria-labelledby="uwt">
+    <div class="mh"><h3 id="uwt">Last 15 days</h3><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mb uwb">
+      <aside>
+        <div class="utot"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg><div><small>Total generations</small><b id="uwTotal">0</b></div></div>
+        <ul class="umods" id="uwMods"></ul>
+      </aside>
+      <section>
+        <h4>Usage over last 15 days</h4>
+        <div class="uchart" id="uwChart"></div>
+        <ul class="ulegend" id="uwLegend"></ul>
+      </section>
+    </div>
+    <div class="mf"><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
 <div class="ov" id="addOv">
   <div class="modal sm" role="dialog" aria-labelledby="at">
     <div class="mh"><h3 id="at">Create User</h3><button class="ib" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -280,11 +324,17 @@ let users=[
   {id:4,email:'amit@zarvonis.com',role:'admin',status:'Active',cost:2.10,access:{'Nano Banana 2':{credits:15,used:12}}},
   {id:5,email:'urvashi@zarvonis.com',role:'admin',status:'Active',cost:0,access:{}}
 ];
+// Sample generation history: [days ago, model name]. Replace with real usage data.
+const HISTORY={
+  1:[[6,'Seedance 2.5 Flash'],[6,'Nano Banana 3'],[6,'Seedream 5.5'],[4,'Seedance 2.5 Flash'],[2,'Seedance 2.5 Flash'],[2,'Seedream 5.5']],
+  4:[[12,'Nano Banana 2'],[9,'Nano Banana 2'],[9,'Nano Banana 2'],[3,'Nano Banana 2'],[1,'GPT Image']]
+};
 const sel=new Set();
 const $=s=>document.querySelector(s);
 const nameOf=e=>e.split('@')[0].replace(/[._-]+/g,' ');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic={
+  chart:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>',
   usage:'<svg class="i" viewBox="0 0 24 24"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 13l3-4"/></svg>',
   quota:'<svg class="i" viewBox="0 0 24 24"><path d="M5 18a8 8 0 1 1 14 0"/><path d="M12 13l-3-4"/></svg>',
   pause:'<svg class="i" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>',
@@ -307,7 +357,7 @@ function render(){
     <td><span class="cost ${u.cost>0?'on':''}">$${u.cost.toFixed(2)}</span></td>
     <td><div class="acts">
       <button class="ib" data-act="grant" data-id="${u.id}" title="Grant model access">${ic.usage}</button>
-      <button class="ib" data-act="quota" data-id="${u.id}" title="Reset daily quota">${ic.quota}</button>
+      <button class="ib" data-act="usage15" data-id="${u.id}" title="Usage over last 15 days" aria-label="Usage over last 15 days for ${esc(u.email)}">${ic.chart}</button>
       <button class="ib" data-act="pause" data-id="${u.id}" title="${u.status==='Paused'?'Resume':'Pause'} user">${u.status==='Paused'?ic.play:ic.pause}</button>
       <button class="ib del" data-act="del" data-id="${u.id}" title="Delete user">${ic.del}</button>
     </div></td></tr>`).join(''):`<tr><td colspan="7" class="empty">${users.length?'No users match “'+esc($('#uSearch').value.trim())+'”':'No users yet'}</td></tr>`;
@@ -351,6 +401,40 @@ function showUser(u,anchor){
 function closeUser(){const p=$('#uPop');if(!p.classList.contains('open'))return;p.classList.remove('open');document.querySelectorAll('[data-user][aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));userFor=null}
 document.addEventListener('click',e=>{if(userFor&&!e.target.closest('#uPop,[data-user]'))closeUser()});
 addEventListener('scroll',e=>{if(!e.target.closest||!e.target.closest('#uPop'))closeUser()},true);addEventListener('resize',closeUser);
+const PALETTE=['#7c4dff','#2f80ed','#2fb35a','#f08c2e','#e0467c','#15a3a3','#a855f7','#64748b'];
+function showUsage(u){
+  const DAYS=15,today=new Date();today.setHours(0,0,0,0);
+  const days=[...Array(DAYS)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-(DAYS-1-i));return d});
+  const lbl=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const ev=(HISTORY[u.id]||[]).filter(([ago])=>ago>=0&&ago<DAYS);
+  const counts={};ev.forEach(([,m])=>counts[m]=(counts[m]||0)+1);
+  const models=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  const col=m=>PALETTE[models.indexOf(m)%PALETTE.length];
+  const grid=days.map(()=>({}));ev.forEach(([ago,m])=>{const g=grid[DAYS-1-ago];g[m]=(g[m]||0)+1});
+  $('#uwt').textContent=`Last 15 days — ${u.email}`;
+  $('#uwTotal').textContent=ev.length;
+  $('#uwMods').innerHTML=models.length?models.map(m=>`<li><i class="sw" style="background:${col(m)}"></i><span>${esc(m)}</span><b>${counts[m]}</b></li>`).join(''):'<li class="uempty2" style="border:0;padding:0;font-weight:400">No generations in the last 15 days.</li>';
+  $('#uwLegend').innerHTML=models.map(m=>`<li><i class="sw" style="background:${col(m)}"></i>${esc(m)}</li>`).join('');
+  // chart
+  const W=620,H=330,L=44,R=8,T=40,B=34,cw=W-L-R,ch=H-T-B,slot=cw/DAYS,bw=Math.min(40,slot*.72);
+  const tot=grid.map(g=>Object.values(g).reduce((a,b)=>a+b,0));
+  const max=Math.max(3,...tot),step=max<=6?1:Math.ceil(max/5),top=Math.ceil(max/step)*step;
+  const y=v=>T+ch-v/top*ch;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked bar chart of generations per day by model over the last 15 days">`;
+  for(let v=0;v<=top;v+=step)svg+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v?'stroke-dasharray="4 4"':''}/><text x="${L-12}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  svg+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ch}" stroke="var(--line)"/>`;
+  svg+=`<text transform="translate(12 ${T+ch/2}) rotate(-90)" text-anchor="middle">Generations</text>`;
+  grid.forEach((g,i)=>{
+    const cx=L+slot*i+slot/2,x=cx-bw/2;let acc=0;
+    const segs=models.filter(m=>g[m]);
+    segs.forEach((m,k)=>{const y0=y(acc),y1=y(acc+g[m]);acc+=g[m];const isTop=k===segs.length-1;
+      svg+=`<path d="${isTop?`M${x} ${y0}V${y1+5}q0 -5 5 -5h${bw-10}q5 0 5 5V${y0}z`:`M${x} ${y0}V${y1}h${bw}V${y0}z`}" fill="${col(m)}"><title>${lbl(days[i])} · ${esc(m)}: ${g[m]}</title></path>`});
+    if(tot[i]){const by=y(tot[i])-34;svg+=`<g class="bub"><rect x="${cx-16}" y="${by}" width="32" height="26" rx="7"/><path d="M${cx-5} ${by+26}l5 5 5-5" fill="var(--card)" stroke="var(--line)"/><path d="M${cx-4.5} ${by+25.5}h9" stroke="var(--card)" stroke-width="2"/><text x="${cx}" y="${by+18}" text-anchor="middle">${tot[i]}</text></g>`}
+    if(i%2===0)svg+=`<text x="${cx}" y="${H-10}" text-anchor="middle">${lbl(days[i])}</text>`;
+  });
+  $('#uwChart').innerHTML=svg+'</svg>';
+  open('#usageOv');
+}
 let confirmFn=null;
 function confirmBox(msg,fn){$('#cMsg').textContent=msg;confirmFn=fn;open('#confOv')}
 
@@ -365,7 +449,7 @@ $('#rows').addEventListener('click',e=>{
   const u=users.find(x=>x.id===+b.dataset.id);
   const a=b.dataset.act;
   if(a==='grant')return openGrant([u.id]);
-  if(a==='quota'){toast(`Daily quota reset for ${u.email}`)}
+  if(a==='usage15')return showUsage(u);
   if(a==='pause'){u.status=u.status==='Paused'?'Active':'Paused';render();toast(`${u.email} is now ${u.status.toLowerCase()}`)}
   if(a==='del')confirmBox(`Delete ${u.email}? This removes the user and their model access.`,()=>{users=users.filter(x=>x!==u);sel.delete(u.id);render();toast('User deleted')});
 });
