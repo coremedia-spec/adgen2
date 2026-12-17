@@ -131,7 +131,17 @@ tr.xopen td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
 .xhd b{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .xhd span{margin-left:auto}
 .xhd strong{color:var(--ok);font-weight:700}
-.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:28px}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:24px}
+.xparts{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.xpart{min-width:0;padding:6px 20px 0 0}
+.xpart+.xpart{padding:6px 0 0 20px;border-left:1px solid var(--line)}
+.xph{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);padding:2px 0 4px}
+.xph svg{width:14px;height:14px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xph em{font-style:normal;color:var(--mute);font-weight:500}
+.xph span{margin-left:auto;font-weight:500;color:var(--mute)}
+.xph strong{color:var(--ok)}
+.xnone{font-size:13px;color:var(--mute);padding:8px 0}
+@media(max-width:720px){.xparts{grid-template-columns:1fr}.xpart{padding-right:0}.xpart+.xpart{padding:10px 0 0;border-left:0;border-top:1px solid var(--line);margin-top:8px}}
 .xm{display:grid;grid-template-columns:16px minmax(0,1fr) 64px 48px;align-items:center;gap:10px;min-height:34px;border-bottom:1px dashed var(--line);font-size:13px}
 .xm svg{width:15px;height:15px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .xm .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -385,7 +395,8 @@ function detailRow(u){
     return `<div class="xm ${cls}" title="${esc(x.n)} · ${x.cat==='image'?'Image':'Video'} model · ${x.tot} allocated, ${x.used} used, ${x.rem} left">${gIc[x.cat]}<span class="n">${esc(x.n)}</span><div class="b" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div><span class="v"><strong>${x.rem}</strong>/${x.tot}</span></div>`};
   return `<tr class="xrow"><td colspan="7"><div class="xwrap ${expAnim?'':'open'}" id="x${u.id}" role="region" aria-label="AI models and credits for ${esc(u.email)}"><div class="xin"><div class="xbox">
     <div class="xhd"><b>AI models</b>${rows.length?`· ${rows.length}<span><strong>${R}</strong> of ${T} credits left</span>`:''}</div>
-    ${rows.length?`<div class="xgrid">${rows.map(card).join('')}</div>`:'<div class="xempty">No AI models assigned yet.</div>'}
+    ${rows.length?`<div class="xparts">${['image','video'].map(c=>{const l=rows.filter(x=>x.cat===c),t=l.reduce((a,x)=>a+x.tot,0),rm=l.reduce((a,x)=>a+x.rem,0),nm=c==='image'?'Image':'Video';
+      return `<div class="xpart"><div class="xph">${gIc[c]}${nm} <em>· ${l.length}</em>${l.length?`<span><strong>${rm}</strong> of ${t} left</span>`:''}</div>${l.length?`<div class="xgrid">${l.map(card).join('')}</div>`:`<div class="xnone">No ${nm.toLowerCase()} models assigned</div>`}</div>`}).join('')}</div>`:'<div class="xempty">No AI models assigned yet.</div>'}
   </div></div></div></td></tr>`;
 }
 function fitX(){const sc=document.querySelector('.scroll');if(sc)sc.style.setProperty('--vw',sc.clientWidth+'px')}
