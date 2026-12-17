@@ -117,31 +117,41 @@ th.ec{width:1%}
 .uname .chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;color:var(--mute);transition:transform .16s ease}
 .uname[aria-expanded=true]{color:var(--acc);background:var(--acc2)}
 .uname[aria-expanded=true] .chev{transform:rotate(180deg);color:var(--acc)}
-.gp{position:fixed;z-index:15;width:min(330px,calc(100vw - 24px));padding:6px;border-radius:12px;color:#17171c;
-  background:rgb(255 255 255/.86);border:1px solid rgb(23 23 28/.1);
-  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
-  box-shadow:0 12px 32px rgb(40 30 90/.16),0 2px 6px rgb(40 30 90/.06);
-  opacity:0;transform:translateY(-4px);transform-origin:top left;pointer-events:none;visibility:hidden;transition:opacity .14s ease,transform .14s ease,visibility 0s .14s}
-.gp.up{transform:translateY(4px)}
-.gp.open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .14s ease,transform .14s ease}
-.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px 8px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b6b78}
-.gh span{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
-.gh b{color:#2f9e5b;font-weight:700}
-.glist{list-style:none;margin:0;padding:4px 0 0;border-top:1px solid rgb(23 23 28/.08);max-height:min(320px,60vh);overflow-y:auto}
-.grow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
-.grow:hover{background:rgb(109 61 240/.07)}
-.gi{width:28px;height:28px;border-radius:7px;background:rgb(109 61 240/.09);display:grid;place-items:center}
-.gi svg{width:16px;height:16px;fill:none;stroke:#6d3df0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gn{font-weight:600;font-size:14px;line-height:1.2;color:#17171c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gb{margin-top:6px;height:4px;border-radius:999px;background:rgb(23 23 28/.08);overflow:hidden}
-.gb i{display:block;height:100%;border-radius:999px;background:#34b36a}
-.grow.low .gb i{background:#e08a2e}
-.grow.out .gb i{background:#d64545}
-.gv{text-align:right;font-size:13px;color:#6b6b78;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.25}
-.gv strong{display:block;font-size:14px;color:#2f9e5b;font-weight:700}
-.grow.low .gv strong{color:#c8741f}
-.grow.out .gv strong{color:#d64545}
-.gempty{color:#6b6b78;font-size:14px;padding:10px 10px 12px;border-top:1px solid rgb(23 23 28/.08)}
+tr.xrow td{padding:0;border-top:0;white-space:normal}
+tr.xrow:hover td{background:none}
+tr.xopen td{background:var(--soft)}
+tr.xopen td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+.idc{cursor:pointer;font-weight:600}
+.xwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.xwrap.open{grid-template-rows:1fr}
+.xin{overflow:hidden;min-height:0}
+.xbox{position:sticky;left:12px;box-sizing:border-box;width:calc(var(--vw,100%) - 24px);margin:0 12px 16px;padding:18px 20px;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--soft);box-shadow:inset 3px 0 0 var(--acc);opacity:0;transform:translateY(-6px);transition:opacity .22s ease .05s,transform .22s ease .05s}
+.xwrap.open .xbox{opacity:1;transform:none}
+.xhd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.xhd h4{margin:0;font-size:15px;font-weight:700}
+.xstats{display:flex;gap:10px;flex-wrap:wrap}
+.xstat{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.xstat b{font-size:16px;color:var(--ink)}
+.xstat.rem b{color:var(--ok)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.xcard{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.xct{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.xct .gi{width:30px;height:30px;border-radius:8px;background:var(--acc2);display:grid;place-items:center;flex:none}
+.xct .gi svg{width:17px;height:17px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xct b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xct small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.xnum{display:flex;align-items:baseline;gap:6px;margin-bottom:8px}
+.xnum strong{font-size:22px;color:var(--ok);line-height:1}
+.xnum span{color:var(--mute);font-size:13px}
+.xcard.low .xnum strong{color:var(--warn)}
+.xcard.out .xnum strong{color:var(--red)}
+.xbar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.xbar i{display:block;height:100%;border-radius:999px;background:var(--ok)}
+.xcard.low .xbar i{background:var(--warn)}
+.xcard.out .xbar i{background:var(--red)}
+.xft{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--mute)}
+.xempty{color:var(--mute);padding:4px 0}
+@media(prefers-reduced-motion:reduce){.xwrap,.xbox{transition:none}}
 @media(prefers-reduced-motion:reduce){.gp,.gp.open{transition:none}}
 .modal{background:var(--card);border-radius:20px;width:min(100%,668px);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 20px 60px rgb(0 0 0/.25)}
 .modal.sm{width:min(100%,612px)}
@@ -257,7 +267,6 @@ th.ec{width:1%}
   </div>
 </div>
 
-<div class="gp" id="uPop" role="region" aria-label="AI model credits"></div>
 
 <div class="ov" id="usageOv">
   <div class="modal uw" role="dialog" aria-labelledby="uwt">
@@ -348,10 +357,10 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 function visible(){const q=($('#uSearch').value||'').trim().toLowerCase();return users.filter(u=>!q||u.email.toLowerCase().includes(q)||nameOf(u.email).includes(q))}
 function render(){
   const vis=visible();
-  $('#rows').innerHTML=vis.length?vis.map(u=>`<tr>
+  $('#rows').innerHTML=vis.length?vis.map(u=>`<tr class="${expId===u.id?'xopen':''}">
     <td><input type="checkbox" data-sel="${u.id}" ${sel.has(u.id)?'checked':''} aria-label="Select ${esc(u.email)}"></td>
-    <td>${u.id}</td>
-    <td><div class="em"><button type="button" class="uname" data-user="${u.id}" aria-expanded="false" aria-controls="uPop" title="View assigned AI models and credits">${esc(u.email)}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></td>
+    <td class="idc" data-user="${u.id}">${u.id}</td>
+    <td><div class="em"><button type="button" class="uname" data-user="${u.id}" aria-expanded="${expId===u.id}" aria-controls="x${u.id}" title="Show assigned AI models and credits">${esc(u.email)}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></td>
     <td><span class="role ${u.role}">${u.role}</span></td>
     <td><span class="st ${u.status==='Paused'?'paused':''}">${u.status}</span></td>
     <td><span class="cost ${u.cost>0?'on':''}">$${u.cost.toFixed(2)}</span></td>
@@ -360,15 +369,14 @@ function render(){
       <button class="ib" data-act="usage15" data-id="${u.id}" title="Usage over last 15 days" aria-label="Usage over last 15 days for ${esc(u.email)}">${ic.chart}</button>
       <button class="ib" data-act="pause" data-id="${u.id}" title="${u.status==='Paused'?'Resume':'Pause'} user">${u.status==='Paused'?ic.play:ic.pause}</button>
       <button class="ib del" data-act="del" data-id="${u.id}" title="Delete user">${ic.del}</button>
-    </div></td></tr>`).join(''):`<tr><td colspan="7" class="empty">${users.length?'No users match “'+esc($('#uSearch').value.trim())+'”':'No users yet'}</td></tr>`;
+    </div></td></tr>${expId===u.id?detailRow(u):''}`).join(''):`<tr><td colspan="7" class="empty">${users.length?'No users match “'+esc($('#uSearch').value.trim())+'”':'No users yet'}</td></tr>`;
   const vs=vis.filter(u=>sel.has(u.id)).length;
   $('#all').checked=vis.length>0&&vs===vis.length;
   $('#all').indeterminate=vs>0&&vs<vis.length;
 }
 
 function open(id){$(id).classList.add('open')}
-function closeAll(){closeUser();document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'))}
-let userFor=null;
+function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'))}
 const gIc={
   cube:'<svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/></svg>',
   layers:'<svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/></svg>',
@@ -376,31 +384,40 @@ const gIc={
   image:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
   video:'<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="2"/><path d="M16 10.5l5.5-3.5v10L16 13.5z"/></svg>'
 };
-function showUser(u,anchor){
-  userFor=u.id;
+let expId=null,expAnim=false;
+function detailRow(u){
   const catOf=n=>(MODELS.find(m=>m.name===n)||{cat:'image'}).cat;
   const rows=Object.keys(u.access).map(n=>{const a=u.access[n],tot=a.credits||0,used=Math.min(a.used||0,tot);return{n,tot,used,rem:tot-used,cat:catOf(n)}})
     .sort((a,b)=>(a.cat===b.cat?0:a.cat==='image'?-1:1));
   const T=rows.reduce((t,x)=>t+x.tot,0),R=rows.reduce((t,x)=>t+x.rem,0);
-  const row=x=>{const pct=x.tot?Math.round(x.rem/x.tot*100):0,cls=x.rem===0?'out':pct<=25?'low':'';
-    return `<li class="grow ${cls}">
-      <div class="gi" aria-hidden="true">${gIc[x.cat]}</div>
-      <div><div class="gn">${esc(x.n)}</div><div class="gb" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div></div>
-      <div class="gv"><strong>${x.rem} left</strong>of ${x.tot} credits</div></li>`};
-  const p=$('#uPop');
-  p.setAttribute('aria-label',`AI models and credits for ${u.email}`);
-  p.innerHTML=`<div class="gh">Assigned AI models${rows.length?`<span><b>${R}</b> of ${T} credits left</span>`:''}</div>`+
-    (rows.length?`<ul class="glist">${rows.map(row).join('')}</ul>`:'<div class="gempty">No AI models assigned yet.</div>');
-  const r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,M=12;
-  const x=Math.min(Math.max(M,r.left),innerWidth-M-w);
-  const up=r.bottom+6+h>innerHeight-M&&r.top-6-h>=M;
-  p.classList.toggle('up',up);
-  p.style.left=x+'px';p.style.top=(up?r.top-6-h:r.bottom+6)+'px';
-  p.classList.add('open');anchor.setAttribute('aria-expanded','true');
+  const card=x=>{const pct=x.tot?Math.round(x.rem/x.tot*100):0,cls=x.rem===0?'out':pct<=25?'low':'';
+    return `<div class="xcard ${cls}">
+      <div class="xct"><div class="gi" aria-hidden="true">${gIc[x.cat]}</div><div style="min-width:0"><b>${esc(x.n)}</b><small>${x.cat==='image'?'Image':'Video'} model</small></div></div>
+      <div class="xnum"><strong>${x.rem}</strong><span>of ${x.tot} credits left</span></div>
+      <div class="xbar" role="progressbar" aria-label="${esc(x.n)} credits remaining" aria-valuemin="0" aria-valuemax="${x.tot}" aria-valuenow="${x.rem}"><i style="width:${pct}%"></i></div>
+      <div class="xft"><span>Allocated ${x.tot}</span><span>Used ${x.used}</span></div></div>`};
+  return `<tr class="xrow"><td colspan="7"><div class="xwrap ${expAnim?'':'open'}" id="x${u.id}" role="region" aria-label="AI models and credits for ${esc(u.email)}"><div class="xin"><div class="xbox">
+    <div class="xhd"><h4>Assigned AI models</h4>
+      <div class="xstats"><div class="xstat">Models <b>${rows.length}</b></div><div class="xstat">Allocated <b>${T}</b></div><div class="xstat rem">Remaining <b>${R}</b></div></div></div>
+    ${rows.length?`<div class="xgrid">${rows.map(card).join('')}</div>`:'<div class="xempty">No AI models have been assigned to this employee yet.</div>'}
+  </div></div></div></td></tr>`;
 }
-function closeUser(){const p=$('#uPop');if(!p.classList.contains('open'))return;p.classList.remove('open');document.querySelectorAll('[data-user][aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));userFor=null}
-document.addEventListener('click',e=>{if(userFor&&!e.target.closest('#uPop,[data-user]'))closeUser()});
-addEventListener('scroll',e=>{if(!e.target.closest||!e.target.closest('#uPop'))closeUser()},true);addEventListener('resize',closeUser);
+function fitX(){const sc=document.querySelector('.scroll');if(sc)sc.style.setProperty('--vw',sc.clientWidth+'px')}
+addEventListener('resize',fitX);
+function toggleUser(id){
+  const cur=expId&&document.getElementById('x'+expId);
+  if(expId===id){
+    if(!cur){expId=null;return render()}
+    cur.classList.remove('open');
+    const btn=document.querySelector(`.uname[data-user="${id}"]`);if(btn)btn.setAttribute('aria-expanded','false');
+    const done=()=>{if(expId===id){expId=null;render()}};
+    cur.addEventListener('transitionend',e=>{if(e.target===cur)done()},{once:true});
+    setTimeout(done,400);return;
+  }
+  expId=id;expAnim=true;render();expAnim=false;fitX();
+  const w=document.getElementById('x'+id);
+  if(w){w.offsetHeight;requestAnimationFrame(()=>w.classList.add('open'))}
+}
 const PALETTE=['#7c4dff','#2f80ed','#2fb35a','#f08c2e','#e0467c','#15a3a3','#a855f7','#64748b'];
 function showUsage(u){
   const DAYS=15,today=new Date();today.setHours(0,0,0,0);
@@ -444,7 +461,7 @@ $('#uSearch').addEventListener('input',render);
 
 $('#rows').addEventListener('click',e=>{
   const un=e.target.closest('[data-user]');
-  if(un){const id=+un.dataset.user;if(userFor===id)return closeUser();closeUser();return showUser(users.find(x=>x.id===id),un)}
+  if(un)return toggleUser(+un.dataset.user);
   const b=e.target.closest('[data-act]');if(!b)return;
   const u=users.find(x=>x.id===+b.dataset.id);
   const a=b.dataset.act;
